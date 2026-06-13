@@ -351,30 +351,75 @@ style navigation_button_text:
 ## https://www.renpy.org/doc/html/screen_special.html#main-menu
 
 screen main_menu():
-
-    ## This ensures that any other menu screen is replaced.
     tag menu
 
-    add gui.main_menu_background
+    ## Background with dark red tint
+    add "#1a0000"
 
-    ## This empty frame darkens the main menu.
+    ## Glitch effect - random flicker overlay
+    if renpy.random.random() > 0.97:
+        add "#ff000011"
+
+    ## Main container
     frame:
-        style "main_menu_frame"
-
-    ## The use statement includes another screen inside this one. The actual
-    ## contents of the main menu are in the navigation screen.
-    use navigation
-
-    if gui.show_name:
+        xalign 0.5
+        yalign 0.5
+        xsize 600
+        ysize 420
+        background "#0d0000"
+        padding (50, 50)
 
         vbox:
-            style "main_menu_vbox"
+            spacing 12
+            xalign 0.5
 
-            text "[config.name!t]":
-                style "main_menu_title"
+            ## Title
+            text "ANGLES OF GOD":
+                xalign 0.5
+                size 52
+                color "#ffffff"
 
-            text "[config.version]":
-                style "main_menu_version"
+            ## Subtitle
+            text "by Echo":
+                xalign 0.5
+                size 14
+                color "#666666"
+
+            null height 10
+
+            ## Thin red divider
+            add "#3a0000" xsize 300 ysize 1 xalign 0.5
+
+            null height 10
+
+            ## Buttons
+            textbutton "New Game":
+                xalign 0.5
+                action Start()
+                text_color "#aaaaaa"
+                text_hover_color "#ffffff"
+                text_size 22
+
+            textbutton "Load Game":
+                xalign 0.5
+                action ShowMenu("load")
+                text_color "#aaaaaa"
+                text_hover_color "#ffffff"
+                text_size 22
+
+            textbutton "Settings":
+                xalign 0.5
+                action ShowMenu("preferences")
+                text_color "#aaaaaa"
+                text_hover_color "#ffffff"
+                text_size 22
+
+            textbutton "Quit":
+                xalign 0.5
+                action Quit(confirm=True)
+                text_color "#aaaaaa"
+                text_hover_color "#ffffff"
+                text_size 22
 
 
 style main_menu_frame is empty
